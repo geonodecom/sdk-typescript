@@ -41,6 +41,12 @@ export interface ExtractSyncResponse {
      */
     data: ExtractionData;
     /**
+     *
+     * @type {string}
+     * @memberof ExtractSyncResponse
+     */
+    jobId?: string | null;
+    /**
      * Execution metadata
      * @type {ExtractionMetadata}
      * @memberof ExtractSyncResponse
@@ -75,6 +81,7 @@ export function ExtractSyncResponseFromJSONTyped(json: any, ignoreDiscriminator:
     return {
 
         'data': ExtractionDataFromJSON(json['data']),
+        'jobId': json['job_id'] == null ? undefined : json['job_id'],
         'metadata': ExtractionMetadataFromJSON(json['metadata']),
         'tokensCharged': json['tokens_charged'],
     };
@@ -92,6 +99,7 @@ export function ExtractSyncResponseToJSONTyped(value?: ExtractSyncResponse | nul
     return {
 
         'data': ExtractionDataToJSON(value['data']),
+        'job_id': value['jobId'],
         'metadata': ExtractionMetadataToJSON(value['metadata']),
         'tokens_charged': value['tokensCharged'],
     };
