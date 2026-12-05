@@ -1486,6 +1486,18 @@
                         "$ref": "#/components/schemas/ExtractionData",
                         "description": "Extracted content in requested formats"
                     },
+                    "job_id": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "type": "null"
+                            }
+                        ],
+                        "description": "The job that ran this extraction",
+                        "title": "Job Id"
+                    },
                     "metadata": {
                         "$ref": "#/components/schemas/ExtractionMetadata",
                         "description": "Execution metadata"
@@ -3028,7 +3040,7 @@
                                 "type": "null"
                             }
                         ],
-                        "description": "Final upstream URL that produced the results",
+                        "description": "Deprecated; always null.",
                         "title": "Final Url"
                     },
                     "job_id": {
