@@ -128,8 +128,9 @@ export class WebhooksApi extends runtime.BaseAPI {
 
             return new runtime.JSONApiResponse(response, (jsonValue) => WebhookCreateResponseFromJSON(jsonValue));
         } catch (error) {
-            await runtime.throwApiResponseError<ErrorResponse | HTTPValidationError>(error, {
+            await runtime.throwApiResponseError<ErrorResponse>(error, {
                 401: ErrorResponseFromJSON,
+                403: ErrorResponseFromJSON,
                 422: ErrorResponseFromJSON,
                 500: ErrorResponseFromJSON,
             });
