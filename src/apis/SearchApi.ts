@@ -107,6 +107,7 @@ export class SearchApi extends runtime.BaseAPI {
                 401: ErrorResponseFromJSON,
                 404: ErrorResponseFromJSON,
                 422: HTTPValidationErrorFromJSON,
+                503: ErrorResponseFromJSON,
             });
             throw error;
         }
@@ -179,6 +180,7 @@ export class SearchApi extends runtime.BaseAPI {
                 400: ErrorResponseFromJSON,
                 401: ErrorResponseFromJSON,
                 422: HTTPValidationErrorFromJSON,
+                503: ErrorResponseFromJSON,
             });
             throw error;
         }
