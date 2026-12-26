@@ -117,6 +117,7 @@ export class CrawlApi extends runtime.BaseAPI {
                 404: ErrorResponseFromJSON,
                 409: ErrorResponseFromJSON,
                 422: HTTPValidationErrorFromJSON,
+                503: ErrorResponseFromJSON,
             });
             throw error;
         }
@@ -250,6 +251,7 @@ export class CrawlApi extends runtime.BaseAPI {
                 401: ErrorResponseFromJSON,
                 404: ErrorResponseFromJSON,
                 422: HTTPValidationErrorFromJSON,
+                503: ErrorResponseFromJSON,
             });
             throw error;
         }
@@ -322,6 +324,7 @@ export class CrawlApi extends runtime.BaseAPI {
                 400: ErrorResponseFromJSON,
                 401: ErrorResponseFromJSON,
                 422: HTTPValidationErrorFromJSON,
+                503: ErrorResponseFromJSON,
             });
             throw error;
         }

@@ -7,6 +7,10 @@ The format is inspired by Keep a Changelog.
 ## [Unreleased]
 
 - Synced with the production API spec.
+  - Removed endpoints: `POST /v1/google/search/light`, `POST /v1/google/shopping/product`.
+  - Removed models: `AiOverviewModel`, `AiSourceModel`, `GoogleSearchLightPage`, `GoogleSearchLightRequest`, `GoogleSearchLightResponse`, `GoogleShoppingProductRequest`, `GoogleShoppingProductResponse`, `ShoppingInstallmentModel`, `ShoppingProductModel`, `ShoppingPromotionModel`, `ShoppingSellerModel`.
+  - New model fields: `ExtractSyncResponse.job_id`, `MapRequest.proxy`, `MapResponse.job_id`, `ValidationError.ctx`, `ValidationError.input`.
+- Synced with the production API spec.
   - New model fields: `BatchStatusResponse.stop_reason`, `CrawlStatusResponse.stop_reason`.
 
 ## [0.7.0] - 2026-11-26

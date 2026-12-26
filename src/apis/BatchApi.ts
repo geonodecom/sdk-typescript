@@ -124,6 +124,7 @@ export class BatchApi extends runtime.BaseAPI {
                 404: ErrorResponseFromJSON,
                 409: ErrorResponseFromJSON,
                 422: HTTPValidationErrorFromJSON,
+                503: ErrorResponseFromJSON,
             });
             throw error;
         }
@@ -320,6 +321,7 @@ export class BatchApi extends runtime.BaseAPI {
                 401: ErrorResponseFromJSON,
                 404: ErrorResponseFromJSON,
                 422: HTTPValidationErrorFromJSON,
+                503: ErrorResponseFromJSON,
             });
             throw error;
         }
@@ -391,6 +393,7 @@ export class BatchApi extends runtime.BaseAPI {
             await runtime.throwApiResponseError<ErrorResponse | HTTPValidationError>(error, {
                 401: ErrorResponseFromJSON,
                 422: HTTPValidationErrorFromJSON,
+                503: ErrorResponseFromJSON,
             });
             throw error;
         }

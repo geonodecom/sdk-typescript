@@ -107,6 +107,7 @@ export class MapApi extends runtime.BaseAPI {
                 401: ErrorResponseFromJSON,
                 404: ErrorResponseFromJSON,
                 422: HTTPValidationErrorFromJSON,
+                503: ErrorResponseFromJSON,
             });
             throw error;
         }
@@ -179,6 +180,7 @@ export class MapApi extends runtime.BaseAPI {
                 400: ErrorResponseFromJSON,
                 401: ErrorResponseFromJSON,
                 422: HTTPValidationErrorFromJSON,
+                503: ErrorResponseFromJSON,
             });
             throw error;
         }
@@ -227,7 +229,7 @@ export class MapApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns the list of URLs found under the given base URL by combining sitemap parsing with HTML link extraction from the seed page. By default discovery is scoped to the exact seed host (a leading `www.` is treated as equivalent) and, when the URL includes a path, to URLs under that path; sibling subdomains and outbound links are excluded. Set `include_subdomains=true` to widen the scope to the whole registrable domain and probe common subdomains (docs, blog, help, support). The optional `search` parameter filters the discovered URLs by case-insensitive substring match — it does NOT query a search engine.
+     * Returns the list of URLs found under the given base URL by combining sitemap parsing with HTML link extraction from the seed page. By default discovery is scoped to the exact seed host (a leading `www.` is treated as equivalent) and, when the URL includes a path, to URLs under that path; sibling subdomains and outbound links are excluded. Set `include_subdomains=true` to widen the scope to the whole registrable domain and probe common subdomains (docs, blog, help, support). The optional `search` parameter filters the discovered URLs by case-insensitive substring match — it does NOT query a search engine. When the site refuses the base URL and no sitemap lists a page of the map, the answer is an error and is not charged.
      * Discover all URLs under a base URL
      */
     async mapUrlsV1MapPostRaw(requestParameters: MapUrlsV1MapPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MapResponse>> {
@@ -253,7 +255,7 @@ export class MapApi extends runtime.BaseAPI {
     }
 
     /**
-     * Returns the list of URLs found under the given base URL by combining sitemap parsing with HTML link extraction from the seed page. By default discovery is scoped to the exact seed host (a leading `www.` is treated as equivalent) and, when the URL includes a path, to URLs under that path; sibling subdomains and outbound links are excluded. Set `include_subdomains=true` to widen the scope to the whole registrable domain and probe common subdomains (docs, blog, help, support). The optional `search` parameter filters the discovered URLs by case-insensitive substring match — it does NOT query a search engine.
+     * Returns the list of URLs found under the given base URL by combining sitemap parsing with HTML link extraction from the seed page. By default discovery is scoped to the exact seed host (a leading `www.` is treated as equivalent) and, when the URL includes a path, to URLs under that path; sibling subdomains and outbound links are excluded. Set `include_subdomains=true` to widen the scope to the whole registrable domain and probe common subdomains (docs, blog, help, support). The optional `search` parameter filters the discovered URLs by case-insensitive substring match — it does NOT query a search engine. When the site refuses the base URL and no sitemap lists a page of the map, the answer is an error and is not charged.
      * Discover all URLs under a base URL
      */
     async mapUrlsV1MapPost(requestParameters: MapUrlsV1MapPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MapResponse> {
