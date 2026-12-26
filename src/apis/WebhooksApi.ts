@@ -118,7 +118,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a webhook subscription for a given event type and return its generated signing secret
+     * Create a webhook subscription for a given event type and return its generated signing secret. `extract_completed` carries the page in `data.data`. When the endpoint answers 413, or the body is over 5 MiB, it is sent without the page: `data.content_omitted` is true and `data.status_url` is the path that returns the result.
      * Register a webhook
      */
     async createWebhookV1WebhooksPostRaw(requestParameters: CreateWebhookV1WebhooksPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WebhookCreateResponse>> {
@@ -128,8 +128,9 @@ export class WebhooksApi extends runtime.BaseAPI {
 
             return new runtime.JSONApiResponse(response, (jsonValue) => WebhookCreateResponseFromJSON(jsonValue));
         } catch (error) {
-            await runtime.throwApiResponseError<ErrorResponse | HTTPValidationError>(error, {
+            await runtime.throwApiResponseError<ErrorResponse>(error, {
                 401: ErrorResponseFromJSON,
+                403: ErrorResponseFromJSON,
                 422: ErrorResponseFromJSON,
                 500: ErrorResponseFromJSON,
             });
@@ -138,7 +139,7 @@ export class WebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * Create a webhook subscription for a given event type and return its generated signing secret
+     * Create a webhook subscription for a given event type and return its generated signing secret. `extract_completed` carries the page in `data.data`. When the endpoint answers 413, or the body is over 5 MiB, it is sent without the page: `data.content_omitted` is true and `data.status_url` is the path that returns the result.
      * Register a webhook
      */
     async createWebhookV1WebhooksPost(requestParameters: CreateWebhookV1WebhooksPostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WebhookCreateResponse> {

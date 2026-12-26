@@ -35,6 +35,12 @@ import {
  */
 export interface MapResponse {
     /**
+     *
+     * @type {string}
+     * @memberof MapResponse
+     */
+    jobId?: string | null;
+    /**
      * Discovered URLs with their discovery source
      * @type {Array<MapLink>}
      * @memberof MapResponse
@@ -78,6 +84,7 @@ export function MapResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
 
+        'jobId': json['job_id'] == null ? undefined : json['job_id'],
         'links': json['links'] == null ? undefined : ((json['links'] as Array<any>).map(MapLinkFromJSON)),
         'metadata': json['metadata'] == null ? undefined : MapMetadataFromJSON(json['metadata']),
         'success': json['success'],
@@ -96,6 +103,7 @@ export function MapResponseToJSONTyped(value?: MapResponse | null, ignoreDiscrim
 
     return {
 
+        'job_id': value['jobId'],
         'links': value['links'] == null ? undefined : ((value['links'] as Array<any>).map(MapLinkToJSON)),
         'metadata': MapMetadataToJSON(value['metadata']),
         'success': value['success'],

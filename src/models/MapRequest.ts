@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { ProxySettings } from './ProxySettings.js';
+import {
+    ProxySettingsFromJSON,
+    ProxySettingsFromJSONTyped,
+    ProxySettingsToJSON,
+    ProxySettingsToJSONTyped,
+} from './ProxySettings.js';
+
 /**
  *
  * @export
@@ -31,6 +39,12 @@ export interface MapRequest {
      * @memberof MapRequest
      */
     includeSubdomains?: boolean;
+    /**
+     *
+     * @type {ProxySettings}
+     * @memberof MapRequest
+     */
+    proxy?: ProxySettings | null;
     /**
      *
      * @type {string}
@@ -65,6 +79,7 @@ export function MapRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 
         'ignoreQueryParameters': json['ignore_query_parameters'] == null ? undefined : json['ignore_query_parameters'],
         'includeSubdomains': json['include_subdomains'] == null ? undefined : json['include_subdomains'],
+        'proxy': json['proxy'] == null ? undefined : ProxySettingsFromJSON(json['proxy']),
         'search': json['search'] == null ? undefined : json['search'],
         'url': json['url'],
     };
@@ -83,6 +98,7 @@ export function MapRequestToJSONTyped(value?: MapRequest | null, ignoreDiscrimin
 
         'ignore_query_parameters': value['ignoreQueryParameters'],
         'include_subdomains': value['includeSubdomains'],
+        'proxy': ProxySettingsToJSON(value['proxy']),
         'search': value['search'],
         'url': value['url'],
     };

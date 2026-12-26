@@ -187,6 +187,7 @@ export class ExtractionApi extends runtime.BaseAPI {
                 401: ErrorResponseFromJSON,
                 404: ErrorResponseFromJSON,
                 422: HTTPValidationErrorFromJSON,
+                503: ErrorResponseFromJSON,
             });
             throw error;
         }
@@ -268,6 +269,7 @@ export class ExtractionApi extends runtime.BaseAPI {
                 401: ErrorResponseFromJSON,
                 404: ErrorResponseFromJSON,
                 422: HTTPValidationErrorFromJSON,
+                503: ErrorResponseFromJSON,
             });
             throw error;
         }
